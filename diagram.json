@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "KissCsenge",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 76.8, "left": -52.76, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -95.7, "left": -24.6, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -80.4, "left": 71, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 13.55,
+      "left": 144,
+      "attrs": { "value": "1000" }
+    },
+
+    {
+      "type": "wokwi-microsd-card",
+      "id": "sd1",
+      "top": 150,
+      "left": 420,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v9.6", "h-38.4", "v76.8" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v19.2", "h115.3", "v182.4" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h57.6", "v57.6" ] ],
+    [ "led1:A", "esp:2", "green", [ "v0" ] ],
+    [ "led1:C", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:GND.3", "green", [ "v0" ] ],
+    
+    ["sd1:VCC", "esp:3V3", "red", []],
+    ["sd1:GND", "esp:GND.1", "black", []],
+    ["sd1:SCK", "esp:18", "green", []],
+    ["sd1:DO", "esp:19", "blue", []],
+    ["sd1:DI", "esp:23", "orange", []],
+    ["sd1:CS", "esp:5", "purple", []]
+  ],
+  "dependencies": {}
+}

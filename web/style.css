@@ -1,0 +1,360 @@
+
+/* Egyszeru, 2010-es evek eleji webes admin felulet */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e8ebef;
+  color: #333;
+  font: 14px/1.5 Arial, Helvetica, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+/* Oldal */
+.page {
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f9f9f9;
+  border-left: 1px solid #cbd1d8;
+  border-right: 1px solid #cbd1d8;
+  box-shadow: 0 0 8px #00000012;
+}
+
+/* Fejlec */
+.header {
+  background: linear-gradient(#3d719c, #25517a);
+  color: white;
+  padding: 17px 25px 14px;
+  border-bottom: 1px solid #1a3d5d;
+}
+
+.header h1 {
+  font-size: 24px;
+  margin: 0;
+  font-weight: normal;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #d7e5f2;
+  margin-top: 3px;
+}
+
+.navbar {
+  background: linear-gradient(#fff, #e5e9ed);
+  border-bottom: 1px solid #c9ced3;
+  color: #45667e;
+  padding: 10px 25px;
+  font-size: 13px;
+}
+
+.nav-separator {
+  color: #999;
+  margin: 0 10px;
+}
+
+.main {
+  padding: 22px 25px;
+}
+
+/* MQTT kapcsolat */
+.connection-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  color: #8d5412;
+  font-weight: bold;
+}
+
+.status-pill.online {
+  color: #267431;
+}
+
+.status-pill.offline {
+  color: #a32a2a;
+}
+
+.last-update {
+  color: #777;
+  margin: 5px 0 19px;
+  font-size: 12px;
+}
+
+/* Panelek */
+.panel {
+  border: 1px solid #c5cbd1;
+  margin-bottom: 18px;
+  background: white;
+}
+
+.panel h2 {
+  background: linear-gradient(#f8f9fa, #e7ebee);
+  border-bottom: 1px solid #c5cbd1;
+  padding: 9px 13px;
+  margin: 0;
+  color: #3a536a;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.panel-body {
+  padding: 15px;
+}
+
+/* Tablazatok */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table tr:nth-child(even) {
+  background: #f5f7f8;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px;
+  border: 1px solid #d9dfe4;
+  text-align: left;
+}
+
+.data-table th {
+  width: 38%;
+  font-weight: bold;
+  background: #eff2f4;
+  color: #4b5966;
+}
+
+.data-table td strong {
+  font-size: 16px;
+}
+
+.data-table small {
+  color: #7d8790;
+  font-weight: normal;
+  margin-left: 8px;
+  font-size: 11px;
+}
+
+.compact th,
+.compact td {
+  padding: 8px;
+  font-size: 13px;
+}
+
+/* LED */
+.led-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  vertical-align: middle;
+  background: #9aa3ab;
+  border-radius: 50%;
+  margin-right: 7px;
+  border: 1px solid #849099;
+}
+
+.led-dot.on {
+  background: #ed4444;
+  border-color: #b32828;
+}
+
+/* Panelek teljes szelessegben */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* Beallitasok: ket oszlop */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.settings-info,
+.settings-controls {
+  min-width: 0;
+}
+
+.settings-controls {
+  padding-left: 20px;
+  border-left: 1px solid #ddd;
+}
+
+/* Hatarertek beallitasa */
+.threshold-form {
+  margin-top: 0;
+}
+
+.threshold-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #bfc6cd;
+  border-radius: 2px;
+  background: white;
+}
+
+.threshold-form small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* Gombok */
+.btn {
+  background: linear-gradient(#fff, #e2e5e8);
+  color: #3e4c57;
+  border: 1px solid #b9c1c8;
+  border-radius: 3px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.btn:hover:not(:disabled) {
+  background: linear-gradient(#fff, #d5dce2);
+  border-color: #8fa6b8;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-primary {
+  background: linear-gradient(#558fc0, #316a9b);
+  color: white;
+  border-color: #275780;
+  text-shadow: 0 1px #235078;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(#659ecb, #2c6292);
+  border-color: #214c74;
+}
+
+.btn-small {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+/* Vezerlogombok */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.buttons .btn {
+  flex: 1 1 40%;
+}
+
+/* Visszajelzes */
+.feedback {
+  font-size: 12px;
+  background: #f3f6f8;
+  border: 1px solid #d5dce1;
+  padding: 9px;
+  margin-top: 15px;
+  color: #586a7b;
+}
+
+.feedback.success {
+  background: #edf7ed;
+  border-color: #bfd5bf;
+  color: #2e6c38;
+}
+
+.feedback.error {
+  background: #fceeee;
+  border-color: #e3baba;
+  color: #a12828;
+}
+
+/* Lablec */
+footer {
+  border-top: 1px solid #ddd;
+  padding-top: 13px;
+  color: #929292;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 22px;
+}
+
+/* Kisebb kepernyok */
+@media (max-width: 720px) {
+  .main {
+    padding: 16px;
+  }
+
+  .navbar,
+  .header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .settings-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .settings-controls {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: none;
+    border-top: 1px solid #ddd;
+  }
+
+  .data-table th {
+    width: 45%;
+  }
+
+  .connection-line {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .input-row {
+    flex-wrap: wrap;
+  }
+
+  .input-row input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .buttons .btn {
+    flex: 1 1 45%;
+  }
+}

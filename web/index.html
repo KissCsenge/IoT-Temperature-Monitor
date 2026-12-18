@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="header">
+      <h1>Temperature Monitor</h1>
+      <div class="subtitle">ESP32 &bull; DHT22 &bull; MQTT</div>
+    </header>
+
+    <main class="main">
+
+      <!-- MQTT connection -->
+      <div class="connection-line">
+        <div>
+          <strong>Connection:</strong>
+          <span id="connectionBadge" class="status-pill">
+            <span id="connectionText">Connecting...</span>
+          </span>
+        </div>
+
+        <button id="reconnectBtn" type="button" class="btn">
+          Reconnect
+        </button>
+      </div>
+
+      <p class="last-update">
+        Last measurement:
+        <strong id="lastSeen">No data yet</strong>
+      </p>
+
+      <!-- Sensor data -->
+      <section class="panel">
+        <h2>Sensor Data</h2>
+
+        <div class="panel-body">
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <th>Temperature</th>
+                <td>
+                  <strong id="temperature">—</strong> °C
+                  <small id="temperatureInfo">
+                    Waiting for ESP32
+                  </small>
+                </td>
+              </tr>
+
+              <tr>
+                <th>Humidity</th>
+                <td><strong id="humidity">—</strong> %</td>
+              </tr>
+
+              <tr>
+                <th>LED Status</th>
+                <td>
+                  <span id="ledDot" class="led-dot"></span>
+                  <strong id="ledStatus">Unknown</strong>
+                  <small id="ledInfo"></small>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel">
+        <h2>Settings</h2>
+
+        <div class="panel-body">
+          <div class="settings-layout">
+
+            <!-- Current settings -->
+            <div class="settings-info">
+              <table class="data-table compact">
+                <tbody>
+                  <tr>
+                    <th>Current Threshold</th>
+                    <td id="currentThreshold">— °C</td>
+                  </tr>
+
+                  <tr>
+                    <th>Saved Threshold</th>
+                    <td id="savedThreshold">—</td>
+                  </tr>
+
+                  <tr>
+                    <th>SD Card</th>
+                    <td id="sdStatus">Unknown</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Controls -->
+            <div class="settings-controls">
+
+              <form id="thresholdForm" class="threshold-form">
+                <label for="thresholdInput">
+                  New Temperature Threshold (°C):
+                </label>
+
+                <div class="input-row">
+                  <input
+                    id="thresholdInput"
+                    type="number"
+                    min="-40"
+                    max="80"
+                    step="0.1"
+                    placeholder="25"
+                    required
+                  >
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    data-command
+                  >
+                    Set
+                  </button>
+                </div>
+
+                <small>
+                  Allowed range: -40 to 80 °C.
+                </small>
+              </form>
+
+              <div class="buttons">
+                <button
+                  type="button"
+                  id="getBtn"
+                  class="btn"
+                  data-command
+                >
+                  Get Data
+                </button>
+
+                <button
+                  type="button"
+                  id="getSavedBtn"
+                  class="btn"
+                  data-command
+                >
+                  Get Saved Value
+                </button>
+
+                <button
+                  type="button"
+                  id="saveBtn"
+                  class="btn btn-primary"
+                  data-command
+                >
+                  Save to SD
+                </button>
+
+                <button
+                  type="button"
+                  id="loadBtn"
+                  class="btn"
+                  data-command
+                >
+                  Load Saved Value
+                </button>
+              </div>
+
+              <div
+                id="feedback"
+                class="feedback"
+                role="status"
+                aria-live="polite"
+              >
+                Connecting to MQTT server...
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        IoT Temperature Monitor | Wokwi ESP32 | Čenge Kiš, 17/24
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -79,7 +79,6 @@ preserve changes when the simulation stops.
 - wokwi.toml - Simulation settings
 - web/ - Web dashboard
 - sdcard/ - Virtual SD card data
-- docs/ - Project screenshots and documentation
 
 ## Limitations
 
